@@ -142,6 +142,31 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
     const saved = localStorage.getItem("portfolio_projects");
     const defaultProj = [
       {
+        title: "AEGIS - Hybrid NLP & Voice Deepfake Intelligence for Digital Arrest Scam Detection",
+        category: "TypeScript",
+        description: "AEGIS is an Android app I'm building to detect \"digital arrest\" scams. It analyses recorded calls in Hindi, English and Hinglish, combining scam-language detection with AI voice-deepfake detection to give a 0–100 risk score and explain the reasons behind it.",
+        tools: "TypeScript, Python, JavaScript, Jupyter Notebook, Dockerfile, Batchfile",
+        videoUrl: "/videos/aegis.mp4",
+        githubUrl: "https://github.com/Nageshwar-Bhandary/AEGIS.git"
+      },
+      {
+        title: "DoseCircle - Smart Medication Reminder and Caregiver Alert System for Android",
+        category: "Kotlin",
+        description: "Smart Medication Reminder & Caregiver Support App for Android. DoseCircle is a native Android application built with Kotlin and Jetpack Compose that helps patients stay on track with their medication schedules and keeps linked caregivers informed in real time when doses are missed.\n\nKey features: [x] Senior Mode: High-contrast, accessible UI mode with enlarged typography, increased touch target padding, and prominent action buttons for elderly users.; [x] Follow-Up Reminders: Fullscreen alerts and follow-up reminders for unacknowledged doses to ensure timely medication adherence.; [x] Medicine History: Comprehensive audit log of past dose actions (taken, skipped, missed) filterable by date and status.; [x] Profile Screen: Dedicated My Profile \n",
+        tools: "Kotlin, JavaScript, Node.js, SQLite, Firebase, JWT",
+        videoUrl: "/videos/dosecircle.mp4",
+        githubUrl: "https://github.com/Nageshwar-Bhandary/DoseCircle.git"
+      },
+      {
+        title: "GovtWatch AI",
+        category: "TypeScript",
+        description: "An intelligent, AI-powered government website and regulatory document monitoring platform. GovtWatch-AI automatically tracks, scrapes, and analyzes updates from critical Indian Government portals (like SEBI, MRPL, GeM, and MeitY) to detect policy changes, newly uploaded circulars, and specific keywords so you never miss a critical regulatory update.\n\nKey features: 🤖 Automated Web Scraping: Daily automated monitoring of designated government portals to detect new tenders, notifications, and policy documents.; 📄 Smart Document Ingestion: Downloads and extracts text from complex PDFs while preserving document structure.; 🔍 Intelligent Change Detection: Compares historical versions of documents and webpages to highlight what was added, modif...",
+        tools: "TypeScript, JavaScript, CSS, Python, Dockerfile, Batchfile",
+        videoUrl: "/videos/govwatch.mp4",
+        githubUrl: "https://github.com/Nageshwar-Bhandary/GovtWatch-AI.git",
+        demoUrl: "https://govtwatch-ai.vercel.app/"
+      },
+      {
         title: "NetSentinel: Automatic Real-Time Network Monitoring System",
         category: "Machine Learning & NLP",
         description: "Built an intelligent issue classification system using Machine Learning and NLP to automatically categorize technical support tickets based on issue descriptions. Developed predictive models for issue prioritization and workflow optimization, improving response efficiency and reducing manual intervention.",
@@ -153,7 +178,7 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
       {
         title: "CipherX - Auto Decryption System using Classical Cryptography",
         category: "Cybersecurity & Cryptography",
-        description: "Developed a Python-based automated decryption system capable of detecting and decrypting encrypted text using classical cryptographic algorithms such as Caesar, VigenÃ¨re, and Substitution ciphers. Implemented pattern recognition and frequency analysis techniques to identify cipher types and improve decryption accuracy and efficiency.",
+        description: "Developed a Python-based automated decryption system capable of detecting and decrypting encrypted text using classical cryptographic algorithms such as Caesar, Vigenère, and Substitution ciphers. Implemented pattern recognition and frequency analysis techniques to identify cipher types and improve decryption accuracy and efficiency.",
         tools: "Python, Classical Cryptography, Frequency Analysis, Pattern Matching",
         videoUrl: "/videos/project_2.mp4",
         githubUrl: "https://github.com/Nageshwar-Bhandary",
