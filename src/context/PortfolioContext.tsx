@@ -1,4 +1,4 @@
-﻿import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode } from "react";
 
 export type Project = {
   title: string;
@@ -110,7 +110,7 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
     return saved ? JSON.parse(saved) : ["Cybersecurity", "Developer"];
   });
   const [aboutMe, setAboutMe] = useState<string>(() => localStorage.getItem("portfolio_about") ||
-    "Cybersecurity student with hands-on exposure to both offensive and defensive security, including digital forensics and secure system design. Interested in vulnerability assessment, threat detection, and applying security principles like OWASP Top 10 to real-world scenarios."
+    "Cybersecurity-focused Computer Science student seeking an internship or entry-level IT role, such as SOC Analyst, IT Support or Web Development. Skilled in Python, SQL, Linux and security fundamentals including the OWASP Top 10, incident monitoring and access control, with hands-on experience through web development internships and security projects. Eager to help monitor, detect and respond to threats while supporting reliable and secure IT operations."
   );
 
   const [githubUrl, setGithubUrl] = useState<string>(() => {
