@@ -43,6 +43,7 @@ const NAV_SECTIONS = [
 const Navbar = () => {
   const [showAdmin, setShowAdmin] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
@@ -55,6 +56,7 @@ const Navbar = () => {
         element.addEventListener("click", (e) => {
           e.preventDefault();
           smoother.scrollTo(href);
+          setMobileMenuOpen(false);
         });
       }
     });
@@ -83,7 +85,14 @@ const Navbar = () => {
     <>
       <div className="header">
         <div className="navbar-title" style={{ paddingLeft: "15px" }}>Nageshwar</div>
-        <ul>
+        <button
+          className="mobile-menu-btn"
+          onClick={() => setMobileMenuOpen((v) => !v)}
+          aria-label="Toggle Menu"
+        >
+          {mobileMenuOpen ? "✕" : "☰"}
+        </button>
+        <ul className={mobileMenuOpen ? "nav-open" : ""}>
           {NAV_SECTIONS.map(({ href, label, icon: Icon }) => (
             <li key={href} data-active={activeSection === href ? "true" : undefined}>
               <a data-href={href} href={href} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
@@ -93,7 +102,7 @@ const Navbar = () => {
             </li>
           ))}
           <li className="navbar-admin-btn">
-            <a onClick={() => setShowAdmin(true)} href="#" data-cursor="disable" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <a onClick={() => { setShowAdmin(true); setMobileMenuOpen(false); }} href="#" data-cursor="disable" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
               <TbShieldLock size={14} className="nav-icon" style={{ transition: "color 0.3s ease" }} />
               <HoverLinks text="ADMIN" />
             </a>

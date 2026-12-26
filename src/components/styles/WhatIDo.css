@@ -119,6 +119,33 @@
   }
 }
 
+@media only screen and (max-width: 900px) {
+  .whatIDO {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    padding: 90px 0 50px;
+  }
+  .what-box {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .what-box h2 {
+    margin-right: 0;
+    margin-bottom: 24px;
+  }
+  .what-box-in {
+    width: 100%;
+    margin-left: 0;
+    display: flex;
+  }
+  .what-content {
+    height: auto;
+    min-height: 360px;
+    padding: 20px;
+  }
+}
+
 @media only screen and (max-width: 1024px) {
   .whatIDO {
     height: auto;
