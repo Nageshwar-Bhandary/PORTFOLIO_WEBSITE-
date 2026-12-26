@@ -268,8 +268,8 @@ const AdminDashboard = ({ show, onClose }: AdminDashboardProps) => {
             cleanText(body)
               .split("\n")
               .map((line) => line.trim())
-              .filter((line) => /^[-*â€¢]\s+/.test(line))
-              .map((line) => line.replace(/^[-*â€¢]\s+/, "").trim())
+              .filter((line) => /^[-*•]\s+/.test(line))
+              .map((line) => line.replace(/^[-*•]\s+/, "").trim())
               .filter((line) => line.length > 15 && line.length < 160);
 
           const overviewParts: string[] = [];
@@ -959,7 +959,7 @@ const AdminDashboard = ({ show, onClose }: AdminDashboardProps) => {
                           type="text"
                           value={expDate}
                           onChange={(e) => setExpDate(e.target.value)}
-                          placeholder="e.g. 29 June 2026 â€“ 29 July 2026"
+                          placeholder="e.g. 29 June 2026 – 29 July 2026"
                         />
                       </div>
                       <div className="admin-form-group">
@@ -1030,7 +1030,7 @@ const AdminDashboard = ({ show, onClose }: AdminDashboardProps) => {
                               className="admin-mini-btn edit"
                               title="Move Up"
                             >
-                              â†‘
+                              ↑
                             </button>
                             <button
                               onClick={() => reorderExperiences(idx, idx + 1)}
@@ -1038,7 +1038,7 @@ const AdminDashboard = ({ show, onClose }: AdminDashboardProps) => {
                               className="admin-mini-btn edit"
                               title="Move Down"
                             >
-                              â†“
+                              ↓
                             </button>
                             <button
                               onClick={() => handleStartEditExperience(idx)}
@@ -1204,7 +1204,7 @@ const AdminDashboard = ({ show, onClose }: AdminDashboardProps) => {
                               className="admin-mini-btn edit"
                               title="Move Up"
                             >
-                              â†‘
+                              ↑
                             </button>
                             <button
                               onClick={() => reorderProjects(idx, idx + 1)}
@@ -1212,7 +1212,7 @@ const AdminDashboard = ({ show, onClose }: AdminDashboardProps) => {
                               className="admin-mini-btn edit"
                               title="Move Down"
                             >
-                              â†“
+                              ↓
                             </button>
                             <button onClick={() => handleStartEditProject(idx)} className="admin-mini-btn edit">
                               Edit
@@ -1324,7 +1324,7 @@ const AdminDashboard = ({ show, onClose }: AdminDashboardProps) => {
                               className="admin-mini-btn edit"
                               title="Move Up"
                             >
-                              â†‘
+                              ↑
                             </button>
                             <button
                               onClick={() => reorderCareer(idx, idx + 1)}
@@ -1332,7 +1332,7 @@ const AdminDashboard = ({ show, onClose }: AdminDashboardProps) => {
                               className="admin-mini-btn edit"
                               title="Move Down"
                             >
-                              â†“
+                              ↓
                             </button>
                             <button onClick={() => handleStartEditCareer(idx)} className="admin-mini-btn edit">
                               Edit
@@ -1446,7 +1446,7 @@ const AdminDashboard = ({ show, onClose }: AdminDashboardProps) => {
                               className="admin-mini-btn edit"
                               title="Move Up"
                             >
-                              â†‘
+                              ↑
                             </button>
                             <button
                               onClick={() => reorderAchievements(idx, idx + 1)}
@@ -1454,7 +1454,7 @@ const AdminDashboard = ({ show, onClose }: AdminDashboardProps) => {
                               className="admin-mini-btn edit"
                               title="Move Down"
                             >
-                              â†“
+                              ↓
                             </button>
                             <button onClick={() => handleStartEditAchievement(idx)} className="admin-mini-btn edit">
                               Edit

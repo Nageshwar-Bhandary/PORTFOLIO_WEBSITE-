@@ -292,7 +292,7 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
       try {
         const parsed = JSON.parse(saved);
         if (parsed[0] && parsed[0].description.includes("CGPA of 7.5.")) {
-          parsed[0].description = parsed[0].description.replace("CGPA of 7.5.", "CGPA of 7.78.");
+          parsed[0].description = parsed[0].description.replace("CGPA of 7.5.", "CGPA of 7.76.");
           localStorage.setItem("portfolio_career", JSON.stringify(parsed));
         }
         return parsed;
@@ -305,7 +305,7 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
         title: "B.Tech in Computer Science (Cybersecurity)",
         subtitle: "NMAMIT | Nitte University",
         date: "PURSUING",
-        description: "Pursuing a Bachelor of Technology degree focusing on offensive and defensive security, secure system design, and digital forensics. Currently maintaining a CGPA of 7.78."
+        description: "Pursuing a Bachelor of Technology degree focusing on offensive and defensive security, secure system design, and digital forensics. Currently maintaining a CGPA of 7.76."
       },
       {
         title: "Pre University",
@@ -353,14 +353,14 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
         role: "Web Development Intern",
         date: "2 July 2026 - 31 july 2026",
         description: "Collaborated with a student team to design and develop web applications during the internship.\nContributed to frontend development, UI implementation, and website functionality.\nWorked in an agile, team-based environment to deliver project milestones.\nStrengthened practical experience in web development and collaborative software development.",
-        techStack: "HTML â€¢ CSS â€¢ JavaScript â€¢ React"
+        techStack: "HTML • CSS • JavaScript • React"
       },
       {
         company: "Zephyr Technologies & Solutions Pvt Ltd (Hybrid)",
         role: "Full Stack Web Developer Intern",
-        date: "29 June 2026 â€“ 29July 2026",
+        date: "29 June 2026 – 29 July 2026",
         description: "Developed responsive web applications using modern full-stack technologies.\nBuilt multiple projects, including personal portfolio websites, PHP applications, and MERN stack applications.\nCollaborated with mentors and team members in a hybrid development environment.\nImproved frontend responsiveness and backend integration through practical project work.",
-        techStack: "React â€¢ Node.js â€¢ Express.js â€¢ MongoDB â€¢ PHP â€¢ JavaScript â€¢ HTML â€¢ CSS"
+        techStack: "React • Node.js • Express.js • MongoDB • PHP • JavaScript • HTML • CSS"
       }
     ];
   });

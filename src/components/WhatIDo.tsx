@@ -1,10 +1,27 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import "./styles/WhatIDo.css";
 import { usePortfolio } from "../context/PortfolioContext";
 
 const WhatIDo = () => {
   const { experiences } = usePortfolio();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [certModal, setCertModal] = useState<{ images: { src: string; blurAddress?: boolean }[]; index: number; title: string } | null>(null);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+
+  const getExpImages = (company: string) => {
+    const c = (company || "").toLowerCase();
+    if (c.includes("mrpl")) {
+      return [
+        { src: "/certificates/mrpl-cert.jpg" },
+        { src: "/certificates/mrpl-pass.jpg", blurAddress: true },
+      ];
+    }
+    if (c.includes("zephyr")) {
+      return [{ src: "/certificates/zephyr-cert.jpg" }];
+    }
+    return [];
+  };
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev > 0 ? prev - 1 : experiences.length - 1));
@@ -171,33 +188,62 @@ const WhatIDo = () => {
                 width: "100%", // Viewport-sized flex wrapper
               }}
             >
-              {experiences.map((exp, index) => (
+              {experiences.map((exp, index) => {
+                const expImages = getExpImages(exp.company);
+                return (
                 <div key={index} className="what-content">
                   <div className="what-content-in">
                     <div>
-                      <h3
-                        style={{
-                          fontSize: "23px", // Increased title size
-                          fontWeight: 600,
-                          color: "var(--accentColor)",
-                          marginBottom: "4px",
-                          lineHeight: "1.2",
-                        }}
-                      >
-                        {exp.role}
-                      </h3>
-                      <h4
-                        style={{
-                          fontSize: "15px", // Increased company size
-                          fontWeight: 450,
-                          color: "#fff",
-                          opacity: 0.85,
-                          marginBottom: "4px",
-                          textTransform: "none",
-                        }}
-                      >
-                        {exp.company}
-                      </h4>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px" }}>
+                        <div>
+                          <h3
+                            style={{
+                              fontSize: "23px", // Increased title size
+                              fontWeight: 600,
+                              color: "var(--accentColor)",
+                              marginBottom: "4px",
+                              lineHeight: "1.2",
+                            }}
+                          >
+                            {exp.role}
+                          </h3>
+                          <h4
+                            style={{
+                              fontSize: "15px", // Increased company size
+                              fontWeight: 450,
+                              color: "#fff",
+                              opacity: 0.85,
+                              marginBottom: "4px",
+                              textTransform: "none",
+                            }}
+                          >
+                            {exp.company}
+                          </h4>
+                        </div>
+                        {expImages.length > 0 && (
+                          <div
+                            onClick={() => setCertModal({ images: expImages, index: 0, title: exp.company })}
+                            title="Click to view certificate"
+                            style={{
+                              width: "64px",
+                              height: "64px",
+                              minWidth: "64px",
+                              borderRadius: "10px",
+                              overflow: "hidden",
+                              cursor: "pointer",
+                              border: "1px solid rgba(255, 255, 255, 0.25)",
+                              boxShadow: "0 2px 10px rgba(0,0,0,0.35)",
+                              flexShrink: 0,
+                            }}
+                          >
+                            <img
+                              src={expImages[0].src}
+                              alt={`${exp.company} certificate`}
+                              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                            />
+                          </div>
+                        )}
+                      </div>
                       <span
                         style={{
                           fontSize: "12px", // Increased date size
@@ -260,11 +306,168 @@ const WhatIDo = () => {
                     </div>
                   </div>
                 </div>
-              ))}
+              );
+              })}
             </div>
           </div>
         </div>
       </div>
+
+      {certModal &&
+        createPortal(
+          <div
+            onClick={() => setCertModal(null)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              backgroundColor: "rgba(0, 0, 0, 0.88)",
+              backdropFilter: "blur(6px)",
+              zIndex: 999999,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "20px",
+            }}
+          >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (touchStartX === null || certModal.images.length <= 1) return;
+              const diff = e.changedTouches[0].clientX - touchStartX;
+              if (diff > 40) {
+                setCertModal((prev) =>
+                  prev ? { ...prev, index: prev.index > 0 ? prev.index - 1 : prev.images.length - 1 } : null
+                );
+              } else if (diff < -40) {
+                setCertModal((prev) =>
+                  prev ? { ...prev, index: prev.index < prev.images.length - 1 ? prev.index + 1 : 0 } : null
+                );
+              }
+              setTouchStartX(null);
+            }}
+            style={{
+              position: "relative",
+              maxWidth: "90vw",
+              maxHeight: "90vh",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <button
+              onClick={() => setCertModal(null)}
+              aria-label="Close"
+              style={{
+                position: "fixed",
+                top: "20px",
+                right: "24px",
+                width: "40px",
+                height: "40px",
+                borderRadius: "50%",
+                border: "1px solid rgba(255,255,255,0.3)",
+                background: "rgba(20, 20, 25, 0.85)",
+                color: "#fff",
+                fontSize: "22px",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                zIndex: 100000,
+              }}
+            >
+              ×
+            </button>
+
+            {certModal.images.length > 1 && (
+              <button
+                onClick={() =>
+                  setCertModal((prev) =>
+                    prev ? { ...prev, index: prev.index > 0 ? prev.index - 1 : prev.images.length - 1 } : null
+                  )
+                }
+                aria-label="Previous"
+                style={{
+                  position: "fixed",
+                  left: "20px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  width: "44px",
+                  height: "44px",
+                  borderRadius: "50%",
+                  border: "1px solid rgba(255,255,255,0.3)",
+                  background: "rgba(20, 20, 25, 0.85)",
+                  color: "#fff",
+                  fontSize: "20px",
+                  cursor: "pointer",
+                  zIndex: 100000,
+                }}
+              >
+                ‹
+              </button>
+            )}
+
+            <div style={{ position: "relative", display: "inline-block" }}>
+              <img
+                src={certModal.images[certModal.index].src}
+                alt={certModal.title}
+                style={{
+                  maxWidth: "85vw",
+                  maxHeight: "85vh",
+                  objectFit: "contain",
+                  borderRadius: "8px",
+                  display: "block",
+                }}
+              />
+              {certModal.images[certModal.index].blurAddress && (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: "53%",
+                    top: "64%",
+                    width: "12%",
+                    height: "31%",
+                    backdropFilter: "blur(12px)",
+                    WebkitBackdropFilter: "blur(12px)",
+                    backgroundColor: "rgba(255, 255, 255, 0.25)",
+                    borderRadius: "4px",
+                    pointerEvents: "none",
+                  }}
+                />
+              )}
+            </div>
+
+            {certModal.images.length > 1 && (
+              <button
+                onClick={() =>
+                  setCertModal((prev) =>
+                    prev ? { ...prev, index: prev.index < prev.images.length - 1 ? prev.index + 1 : 0 } : null
+                  )
+                }
+                aria-label="Next"
+                style={{
+                  position: "fixed",
+                  right: "20px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  width: "44px",
+                  height: "44px",
+                  borderRadius: "50%",
+                  border: "1px solid rgba(255,255,255,0.3)",
+                  background: "rgba(20, 20, 25, 0.85)",
+                  color: "#fff",
+                  fontSize: "20px",
+                  cursor: "pointer",
+                  zIndex: 100000,
+                }}
+              >
+                ›
+              </button>
+            )}
+          </div>
+        </div>,
+          document.body
+        )}
     </div>
   );
 };
